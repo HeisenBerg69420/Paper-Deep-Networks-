@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{prosem}
+\author{Philipp Siedhoff}
+\date{August 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Limitations of fixed basis functions}
+
+Linear models can be extended to capture nonlinear relationships by using fixed basis functions, such as polynomials. These functions are predetermined and remain unchanged during training, while only the coefficients of their linear combination are learned (Abb.1). Although such models are theoretically capable of approximating any continuous function, in practice they suffer from significant (drawbacks. As dimensionality increases, the number of required basis functions grows rapidly, and because these bases are fixed and not tailored to the specific data distribution, they often fail to capture relevant structures efficiently. In the following section, we explore these limitations in detail.)
+
+\subsection{Curse of dimensionaltiy}
+
+Suppose we have a dataset of vectors (x,y), where x represents the weight of an animal and y is its species. To classify the animal based on weight, we might choose a fixed polynomial basis such as: $x^2+x+1$. This results in a small network with just three basis nodes plus the input and output nodes. However, if we add another attribute, such as the animal’s height z, our fixed third-degree polynomial basis expands to include terms like: $x^2+x+1+z^2+z+xz$. Adding just three more attributes causes an exponetial explosion in the number of basis functions resulting in 1262 nodes. In other words, the number of required nodes grows exponentially with the number of input features.
+
+
+
+\end{document}

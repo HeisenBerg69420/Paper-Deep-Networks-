@@ -1,0 +1,9 @@
+[0] Config.pm:308> INFO - This is Biber 2.20
+[0] Config.pm:311> INFO - Logfile is '/Users/philippsiedhoff/Desktop/prosem/template.blg'
+[24] biber-darwin:340> INFO - === Sun Aug 10, 2025, 01:36:51
+[30] Biber.pm:420> INFO - Reading '/Users/philippsiedhoff/Desktop/prosem/template.bcf'
+[53] Biber.pm:994> INFO - Found 0 citekeys in bib section 0
+[58] bbl.pm:676> INFO - Writing '/Users/philippsiedhoff/Desktop/prosem/template.bbl' with encoding 'UTF-8'
+[58] bbl.pm:779> INFO - Output to /Users/philippsiedhoff/Desktop/prosem/template.bbl
+[58] Biber.pm:131> WARN - The file '/Users/philippsiedhoff/Desktop/prosem/template.bcf' does not contain any citations!
+[58] Biber.pm:133> INFO - WARNINGS: 1
