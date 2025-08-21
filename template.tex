@@ -1,0 +1,673 @@
+\documentclass[a4paper,11pt]{scrartcl}
+\usepackage[a4paper,
+            width=150mm,
+            top=35mm,
+            bottom=35mm,
+            marginparwidth=25mm,
+            headheight=5mm,
+            headsep=10mm,
+            footskip=15mm,
+            hcentering]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+%Paket für Header in Koma-Klassen (scrartcl, scrrprt, scrbook, scrlttr2)
+\usepackage[headsepline]{scrlayer-scrpage}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{wrapfig}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{subfig}
+\usepackage{biblatex}
+\addbibresource{literatur.bib}
+
+\usepackage{graphicx}   % für Bilder
+\usepackage{lmodern}    % bessere Schrift
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{setspace}   % für Abstände
+\usepackage{titling}    % flexible Titelseite
+\usepackage{xcolor}
+
+% ----- Meta (einfach hier anpassen) -----
+\newcommand{\papertitle}{Deep Neural Networks}
+\newcommand{\papervenue}{CONFERENCE/JOURNAL}
+\newcommand{\paperyear}{21.08.2025}
+\newcommand{\paperauthors}{Alexander van Allen, Philipp Siedhoff}
+\newcommand{\yourname}{Firstname Lastname}
+\newcommand{\reportdate}{\today} % oder z.B. 30. Juni 2025
+
+% Pfad zu eurem Bild (Logo/Foto). PNG, JPG oder PDF funktioniert.
+\newcommand{\coverimage}{images/mein-bild.png}
+
+% Header groß genug für 3 Zeilen machen
+\setlength{\headheight}{4\baselineskip}
+
+% Indent beim ersten Absatz wegmachen
+\setlength{\parindent}{0pt}
+
+% Default Header löschen
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+
+% nicht kursiv gedruckte header
+\setkomafont{pagehead}{\sffamily\upshape}
+
+% Links im Dokuement sowie \url schön machen
+\usepackage[colorlinks,pdfpagelabels,pdfstartview = FitH, bookmarksopen = true,bookmarksnumbered = true, linkcolor = black, plainpages = false, hypertexnames = false, citecolor = black]{hyperref}
+
+% Umlaute in der Datei erlauben, auf deutsch umstellen
+\usepackage[utf8]{inputenc}
+
+
+% Mathesymbole und Ähnliches
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{minted}
+\newcommand{\NN}{{\mathbb N}}
+\newcommand{\RR}{{\mathbb R}}
+\newcommand{\QQ}{{\mathbb Q}}
+\newcommand{\ZZ}{{\mathbb{Z}}}
+
+% Weitere pakete
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{graphics}
+
+% Abbildungen
+\usepackage{tikz}
+\usetikzlibrary{arrows,calc}
+
+% Meistens ist \varphi schöner als \phi, genauso bei \theta
+\renewcommand{\phi}{\varphi}
+\renewcommand{\theta}{\vartheta}
+
+% Aufzählungen anpassen (alternativ: \roman, \alph)
+\renewcommand{\labelenumi}{\arabic{enumi})}
+
+% Konfiguration von Tikz Bäumen
+%\tikzset{
+%  every node/.style={
+%    draw,
+%    circle,
+%    inner sep=0pt,
+%    minimum width=15pt
+%  },
+%  thick
+%}
+
+
+% rwth colors
+% colors: blue violet purple carmine red magenta orange yellow grass cyan gold silver
+\definecolor{rwth-blue}{cmyk}{1,.5,0,0}\colorlet{rwth-lblue}{rwth-blue!50}\colorlet{rwth-llblue}{rwth-blue!25}
+\definecolor{rwth-violet}{cmyk}{.6,.6,0,0}\colorlet{rwth-lviolet}{rwth-violet!50}\colorlet{rwth-llviolet}{rwth-violet!25}
+\definecolor{rwth-purple}{cmyk}{.7,1,.35,.15}\colorlet{rwth-lpurple}{rwth-purple!50}\colorlet{rwth-llpurple}{rwth-purple!25}
+\definecolor{rwth-carmine}{cmyk}{.25,1,.7,.2}\colorlet{rwth-lcarmine}{rwth-carmine!50}\colorlet{rwth-llcarmine}{rwth-carmine!25}
+\definecolor{rwth-red}{cmyk}{.15,1,1,0}\colorlet{rwth-lred}{rwth-red!50}\colorlet{rwth-llred}{rwth-red!25}
+\definecolor{rwth-magenta}{cmyk}{0,1,.25,0}\colorlet{rwth-lmagenta}{rwth-magenta!50}\colorlet{rwth-llmagenta}{rwth-magenta!25}
+\definecolor{rwth-orange}{cmyk}{0,.4,1,0}\colorlet{rwth-lorange}{rwth-orange!50}\colorlet{rwth-llorange}{rwth-orange!25}
+\definecolor{rwth-yellow}{cmyk}{0,0,1,0}\colorlet{rwth-lyellow}{rwth-yellow!50}\colorlet{rwth-llyellow}{rwth-yellow!25}
+\definecolor{rwth-grass}{cmyk}{.35,0,1,0}\colorlet{rwth-lgrass}{rwth-grass!50}\colorlet{rwth-llgrass}{rwth-grass!25}
+\definecolor{rwth-green}{cmyk}{.7,0,1,0}\colorlet{rwth-lgreen}{rwth-green!50}\colorlet{rwth-llgreen}{rwth-green!25}
+\definecolor{rwth-cyan}{cmyk}{1,0,.4,0}\colorlet{rwth-lcyan}{rwth-cyan!50}\colorlet{rwth-llcyan}{rwth-cyan!25}
+\definecolor{rwth-teal}{cmyk}{1,.3,.5,.3}\colorlet{rwth-lteal}{rwth-teal!50}\colorlet{rwth-llteal}{rwth-teal!25}
+\definecolor{rwth-gold}{cmyk}{.35,.46,.7,.35}
+\definecolor{rwth-silver}{cmyk}{.39,.31,.32,.14}
+
+
+
+% Header i-> inner (bei einseitig links), c -> center, o -> Outer (bei einseitg rechts)
+
+\chead{\Large Deep Neural Networks}
+\cfoot*{\pagemark} % Seitenzahlen unten
+\setcounter{section}{-1}
+\begin{document}
+
+\begin{minipage}{0.9\textwidth}
+	
+
+    \centering
+    
+
+    \vspace*{1cm}
+    \includegraphics[width=\textwidth]{rwth-logo.pdf}\par
+        \vspace*{0.5cm}
+
+    
+ 
+    % ----- Überschrift -----
+    {\large Seminar Report on}\par
+    \vspace{0.6cm}
+    {\LARGE\bfseries \papertitle \par}
+    \vspace{0.6cm}
+    {\large by \paperauthors, published on \reportdate  \par}
+    
+    % viel Weißraum wie im Beispiel
+    \vfill
+   
+    
+    \vspace*{1cm}
+\end{minipage}
+	
+
+
+\section{Introduction}
+
+Deep neural networks have become the dominant paradigm in modern machine learning because they can learn data-adaptive representations that make complex prediction problems tractable. In contrast to linear models with fixed basis functions, deep architectures learn the features themselves, allowing them to cope with high dimensional inputs, data manifolds, and multimodal target relationships that routinely arise in real applications. Throughout this report we build on the textbook \emph{Deep Learning: Foundations and Concepts} by Christopher M.\ Bishop and Hugh Bishop as our primary reference \cite{bishop2024learning}, in particular Chapter 6, which provides the conceptual backbone for our treatment, and we adapt its framing with additional examples and intuitions aimed at a student audience.\newline
+
+We begin in Section 1 by revisiting the limitations of fixed basis functions. After motivating issues such as the curse of dimensionality and sparsity in high dimensional spaces, we introduce the idea that real-world data often concentrates near lower dimensional manifolds. This perspective motivates data-dependent basis functions and sets the stage for learning features from data rather than prescribing them.
+
+Section 2 then formalizes multilayer neural networks, we describe the forward computation in matrix notation, discuss the role of nonlinear hidden-unit activations (e.g., ReLU, sigmoid, softmax), and highlight weight space symmetries that leave the input to output mapping unchanged.
+
+Building on these foundations, Section 3 turns to deep networks proper, emphasizing hierarchical and distributed representations and how representation learning emerges naturally, often even from unlabelled data. We also outline how these representations enable transfer learning, where pretraining on related tasks reduces data requirements for downstream problems, and contrastive learning, where models learn by pulling semantically similar inputs together and pushing dissimilar ones apart.
+
+In Section 4 we connect modeling assumptions to learning objectives, deriving error (loss) functions for regression, binary classification, and multiclass classification.
+
+Finally, Section 5 looks at problems where there can be more than one reasonable output for the same input, and introduces mixture density networks, which model the output as a distribution instead of a single value.\newline
+
+Our goal is to provide a clear, cohesive path from the shortcomings of fixed-feature models to the strengths of deep representation learning, making the key design choices, architectures, activations, and losses, feel principled rather than ad hoc. While we follow the structure and notation of Bishop and Bishop (2024) \cite{bishop2024learning}, with Chapter 6 as the central scaffold, we complement it with concrete illustrations and intuitive explanations intended to bridge the gap between formal theory and practical understanding.
+
+\section{Limitations of fixed basis functions}
+\begin{minipage}{0.45\textwidth}
+Linear models can be extended to capture nonlinear relationships by using fixed basis functions, such as polynomials. These functions are predetermined and remain unchanged during training, while only the coefficients (a,..,d) of their linear combination are learned (Fig. 1). Although such models are theoretically capable of approximating any continuous function, in practice, they suffer from significant drawbacks. Such as overfitting or underfitting due to the fixed property. \cite[Chapter~4,5]{bishop2024learning}  But also a huge time-complexity  loss when it comes to higher dimension. In the following section, we explore the limitation of dimensions and how we can solve it or use it to our advantage. 
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[width=\linewidth]{SingleLayerNew.png}
+\captionof{figure}{Basis functions network}
+\end{minipage}
+\subsection{Curse of dimensionality}
+
+Suppose we have a dataset of vectors (x,y), where x represents the weight of an animal and y is its species. To classify the animal based on weight, we might choose a fixed polynomial basis such as: $x^2+x+1$. This results in a small network with just three basis nodes plus the input and output nodes. However, if we add another attribute, such as the animal’s height z, our fixed two-degree polynomial basis expands to include terms like: $x^2+x+1+z^2+z+xz$. Adding just three more attributes causes an exponential explosion in the number of basis functions resulting in 1262 nodes. In other words, the number of required nodes grows exponentially with the number of input features.\\
+
+The dimensionality therefore also determines the time-complexity of the whole network. But that's not only a time-complexity problem, it also is a statistical problem. Each additional dimension makes the data appear sparser because points that were once close together in lower dimensions are now far apart. This means the network has fewer nearby examples to learn general patterns from and is more likely to memorize noise instead, leading to overfitting.\\
+
+In Figure 2, we see that in a two-dimensional space with a given number of data vectors, a linear regression model can easily find a function that approximates the pattern well. When we extend the same data points into a higher-dimensional space, the clear pattern we observed in 2D becomes much harder to identify in 3D, illustrating how increasing dimensionality can obscure underlying relationships, if the number of vectors does not grow with the number of dimensions.
+
+\begin{minipage}{1\textwidth}
+\centering
+\includegraphics[width=\linewidth]{2dvs3d.png}
+\captionof{figure}{Basis functions network}
+\end{minipage}
+	
+\subsection{High-Dimensional Spaces and Data Manifolds}
+
+This emptiness in high-dimensional spaces challenges our geometric intuition and affects learning. To address this, we next look at the advantages of high-dimensional spaces and why real-world data often lies on lower-dimensional structures called data manifolds.
+\newline
+
+High-dimensional spaces behave differently from the 2D or 3D spaces we know, with data points spreading out and familiar concepts like distance and density losing their usual meaning \cite[Chapter~6.1.2]{bishop2024learning}.
+
+On the other hand, higher dimensions can provide better separation of complex information and therefore allow a clearer division of data points. For example, imagine a set of points forming a donut shape. We want to classify whether a new point lies inside the ring or in the ring itself. In two dimensions, it is not possible to transform the space enough to completely separate the inside of the donut from the donut itself (Fig. 3). However, if we move to a higher-dimensional space, more possibilities for transforming the space become available, enabling a clear separation of these two regions (Fig. 4). 
+\newline
+
+    \begin{minipage}{0.4\textwidth}
+\centering
+\includegraphics[width=\linewidth]{donut_2d-2.png}
+\captionof{figure}{Donut 2D}
+\end{minipage}
+\hspace{.5cm}
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=\linewidth]{donut_3d-2.png}
+\captionof{figure}{Donut 3D}
+\end{minipage}
+\newline
+The concept of a data manifold is central to understanding the structure of high-dimensional datasets. In many cases, even though the data may have a large number of features, it is effectively constrained to a smaller space. This is called a manifold and it contains the meaningful patterns that the model should focus on.\newline
+
+The general meaning of the manifold is, that the necessary data often lies in a lower dimensional space and therefore we can simplify high-dimensional data. A good example is the one from 1.1. With our set of information about the animal, it's hard to classify the species in the third dimension. In the second dimension on the other hand, it's easier to classify. Both classification would be the same, but only the weight (y) is the unique variable that transfers the information about the animal not the height or any other attribute added. Therefore the data we need lays in a lower dimensional manifold, called weight.
+    \newline
+    
+A good example of using high-dimensional properties and the data manifold is image recognition. If we start with a simple grayscale image, each pixel is one feature and moving to a higher-dimensional color image by adding RGB channels. It can help separate objects that were previously hard to distinguish due to similar gray values. On the other hand, the data manifold tells us that not all of these pixel values are equally important. For example, in recognizing drawings, most of the variation can be described by a much smaller set of features such as general color scheme or simple strokes (Fig. 5). In this way, we can increase dimensionality to make relationships clearer, and also reduce dimensionality to focus on the most meaningful structure.
+\newline
+
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=5cm, height = 7cm]{MLN.jpg}
+\end{minipage}
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=5cm]{MLP.png}
+\end{minipage}
+\captionof{figure}{Mona Lisa pixelation \cite{pixelmona2015}
+}
+
+\subsection{Data-dependent basis functions}
+
+As we know from the limitation of basis functions, the selection of the basis function is necessary for the model to work without underfitting/overfitting. For example choosing a linear function for data points that are distributed on a higher polynomial level. Also a basis function does not have to fill the whole input space, like a very high polynomial as a basis function. We know that the data lays in a manifold in a lower dimension. To create a basis function, that adapt to the manifold, we have to make it dependent on the given training set.
+
+    A Support Vector Machine with a kernel function \cite{mammone2009support_vector_machine} is an example of such a data-dependent basis function. 
+In the kernel representation, the basis functions are $K(\mathbf{x}_i, \mathbf{x})$ 
+where $\mathbf{x}_i$ are specific training points. 
+These kernel functions are based on the training data, meaning the representation adapts to the structure of the observed data rather than relying on a fixed, predefined set of basis functions. 
+This allows the model to better fit the manifold on which the data lies.
+
+\section{Foundations of Multilayer Neural Networks}
+
+The challenges of high-dimensional spaces and low-dimensional data manifolds call for models that learn their own basis functions. So in this section, we will explore the basics of multilayer networks and its powerful non-linear activation functions. 
+
+\subsection{Multilayer Neural Networks}
+
+\begin{minipage}{1\textwidth}
+\centering
+\includegraphics[width=\linewidth]{MultiLayerNew.png}
+\captionof{figure}{Multilayer Network}
+\end{minipage}
+\newline
+
+Multilayer networks consist of five main components: the input layer, one or more hidden layers, the output layer, the bias and the weights or edges. \newline
+The input layer simply passes the input features into the network. The hidden layers perform most of the computation. Each node in a hidden layer has two parts: a pre-activation part, where the weighted sum of outputs from the previous node is computed, and an activation part, where this value is processed by an activation function. Furthermore the number of hidden nodes, just like in fixed basis functions, determines how good the fit of the data will be. For example a layer with way to many hidden nodes will overfit the function, while too few nodes will underfit them \cite[Chapter~4-5]{bishop2024learning}.\newline
+The output node is just a final computation of the pre-activation and an output function. The bias is an extra node, like an input node, towards each pre-activation. The bias adds a better fit of the data, by adjusting the root.\\
+
+So, all in all, we are passing weighted information towards the end, and it can be seen as a big linear transformation followed by non-linear processing in each layer.\\
+Mathematically our weights can be seen as a big adjacency-matrix and our nodes can be seen as a vector. So our whole summation and passing process can be described as a big matrix multiplication/transformation.
+\\
+Hiddenlayer-math:
+\[
+\sum_{i=0}^{D} w_{ji} x_{i}
+\;\longleftrightarrow\;
+\begin{bmatrix}
+w_{j11} * x_{1} + \cdots + w_{j1i} * x_{i} \\
+\vdots \hspace{3cm} \vdots \\
+w_{ji1} * x_{1} + \cdots + w_{jii} * x_{i}
+\end{bmatrix}
+\;\longleftrightarrow\;
+W_{i} x
+\]
+Whole Network:
+
+\centering 
+$y = f(W_{3}a_{2}(W_{2}a_{1}(W_{1}x))$
+
+\raggedright
+\subsection{Hidden Unit activation functions}
+
+If we look at the math of the network, it can be seen that the whole matrix transformation can fall into itself into a linear function, which is no different from a model that uses fixed basis functions. To prevent this from happening we use activation functions, that are non-linear.\\
+They also act like a switch, similar to neurons in the brain, deciding whether a node should activate or not. This helps the network decide which information is important and should be passed on to the next layer.\\
+
+To understand why non-linear activation functions are crucial in multilayer networks, consider the following example: Imagine a set of points on a plot, colored either red or blue. The red points form a donut shape, while the blue points fill the donut’s hole. We build a multilayer network to classify whether a new point lies in the red region or in the blue one. \newline
+
+
+Multilayer-network with Linear-activation:
+\newline
+
+
+\begin{minipage}{0.6\textwidth}
+\centering
+\includegraphics[width=\linewidth]{LinearClasiNet.png}
+\captionof{figure}{\cite{smilkov2020tensorflow_playground}}
+\end{minipage}
+\begin{minipage}{0.3\textwidth}
+\centering
+\includegraphics[width=\linewidth]{LinearCalsi.png}
+\newline
+
+
+\end{minipage}
+\\
+In this particular example, we use a linear function as our activation-function. We can observe throughout the nodes, the shape of our transformation stays linear, our network is therefore only capable of dividing our plot with a linear function into two portions. As already explained our whole network collapses into a linear single-layer network. 
+\newline
+
+Multilayer-network with ReLU-activation:
+\newline
+
+\begin{minipage}{0.6\textwidth}
+\centering
+\includegraphics[width=\linewidth]{ReLuClasiNet.png}
+\captionof{figure}{\cite{smilkov2020tensorflow_playground}}
+\end{minipage}
+\begin{minipage}{0.3\textwidth}
+\centering
+\includegraphics[width=\linewidth]{ReLuClasi.png}
+\newline
+\end{minipage}
+
+On the other hand in this example, we use a non-linear activation-function (ReLU). We can see throughout the nodes in comparison to the last example, that it uses its non-linear properties to create a non-linear form in the second hidden-layer. Therefore our ring of red points can be classified. 
+
+To understand it a little better we will go through every layer of our working Network. First of all we give an input $(x_{1}, x_{2})$ they act as coordinates. Through the edges we go into each node and get our pre-activation calculated. The hidden units can be thought of as creating “zones” in space regions where the activation is either turned on or off by the pre-activation. After the first layer, the data is split into several such zones. In the second layer, these zones are combined and reshaped, allowing the network to approximate curved, non-linear boundaries. The final output layer then combines the signals from the last hidden layer to make the classification either inside the ring or on the ring.
+\newline
+
+Activation functions in hidden layers must be both non-linear and differentiable, ensuring that the network can model complex relationships while allowing errors to be propagated backward during training. The number of hidden units M determines the representational capacity of the network, with M units, a layer can encode M distinct features, or even up $2^M$ to feature combinations through distributed representations (3.4). Choosing too few units can lead to underfitting and loss of important information, while too many can cause overfitting by memorizing the training data rather than capturing its underlying structure.
+\newline
+
+Also the activation-function in the output-layer is determined by the kind of distribution in the model. To understand this, we will have a look at a few activation-functions and their properties. 
+\newline
+
+\begin{minipage}{0.27\textwidth}
+
+\centering
+\hspace{1cm}
+\includegraphics[width=\linewidth]{ReLu.png}
+\captionof{figure}{}
+\end{minipage}
+\hspace{1cm}
+\begin{minipage}{0.27\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Sig.png}
+\captionof{figure}{}
+\end{minipage}
+\hspace{1cm}
+\begin{minipage}{0.27\textwidth}
+\centering
+\includegraphics[width=\linewidth]{Soft.png}
+\captionof{figure}{}
+\end{minipage}
+\newline
+
+
+A commonly used activation is the Rectified Linear Unit (ReLU, fig.8), defined as
+\[
+\text{ReLU}(a) = \max(0, a).
+\]
+It is simple, computationally efficient, and easy to differentiate, while also reducing sensitivity to weight initialization. Since its gradient is constant for positive inputs, it avoids the vanishing gradient problem in that range. However, all values below zero are set to zero, which can lead to the loss of potentially useful information. A popular variant is the Leaky ReLU, which allows a small negative slope for \(a < 0\) to preserve some signal. \cite{dubey2022activationfunctionsdeeplearning}
+\newline
+
+Another classical choice is the Sigmoid activation function (Fig. 9),
+\[
+\sigma(a) = \frac{1}{1 + e^{-a}},
+\]
+which maps the input into the range \((0, 1)\) and is thus well suited for binary classification problems, as its output can be interpreted as a probability. Its smooth curve, however, comes at the cost of a narrow gradient for large \(|a|\), which can slow learning due to the vanishing gradient problem. \cite{dubey2022activationfunctionsdeeplearning}
+
+For multi-class problems, the Softmax activation-function is often used (Fig. 10):
+\[
+\text{Softmax}(a_i) = \frac{e^{a_i}}{\sum_{j} e^{a_j}}.
+\]
+It converts a vector of raw scores into a probability distribution over classes, ensuring that all probabilities sum to one. While this makes it ideal for multi-class classification, it shares the vanishing gradient issues of the Sigmoid function for large input magnitudes.
+
+Beyond these, several other variants exist, that can suit some special distributions better, than others. But the most important and most used one is one of the ReLU variants. \cite{dubey2022activationfunctionsdeeplearning}
+
+\subsection{Weight-space symmetries}
+
+Weight-space symmetries come when different configurations of a networks weights produce exactly the same mapping from inputs to outputs. 
+An example (Fig. 12) is the permutation of hidden units is swapping the positions of two nodes in a hidden layer and simultaneously swapping all their incoming and outgoing connections leaves the network’s function unchanged. 
+In matrix terms, a permutation $\tau_1$ of the first hidden layer corresponds to permuting the rows of $W_1$ and the columns of $W_2$ in the same way. 
+Similarly, a permutation $\tau_2$ of the second hidden layer involves permuting the rows of $W_2$ and the columns of $W_3$. 
+If $P$ is the permutation matrix representing $\tau_1$, then $W_1' = P W_1, \quad W_2' = W_2 P^\top$ defines a new set of weights that gains identical outputs to the original network. 
+This is possible because hidden neurons have no identity reordering them and consistently adjusting the connected weights preserves all intermediate computations. \cite{navon2023learning_in_deep_weight_spaces}
+
+\begin{minipage}{1\textwidth}
+\centering
+\includegraphics[width=0.8\linewidth]{WS.png}
+\captionof{figure}{Example of node swapping \cite{navon2023learning_in_deep_weight_spaces}}
+\end{minipage}
+
+\section{Deep Neural Networks}
+Before diving into deep neural networks (DNN), let’s clarify what they are and how they differ from other neural networks.\\
+A DNN is a type of multilayer neural network with enough hidden layers to model complex, non-linear relationships between inputs and outputs. The term “deep” refers to the number of layers through which data passes, each adding a new level of feature transformation which we will see in 3.2 and 3.3.
+
+\subsection{Why use deep neural networks and what are their advantages}
+Like we already said, deep neural networks allow us to perform more advanced and specialized tasks.
+One advantage of Multilayer networks in comparison to shallow networks is their efficiency at handling complicated tasks. Meaning for instance it can reduce the number of needed variables needed in comparison to a shallow network. Let us look at an example where we want to calculate:    
+\[
+f(x,y)=\begin{cases}x+y&\text{if } x> 0\ and\ y>0\\0,&\text{otherwise} \end{cases}
+\]
+A network with only one hidden layer would struggle to handle the “if” condition directly. It would require many neurons to approximate the decision boundary and the different output cases accurately. In contrast, adding just a few more hidden layers allows the network to represent this function with significantly fewer variables. We will see how it accomplishes this in the chapter of hierarchical and representation learning 
+Deep neural networks are widely used in areas where complex data patterns need to be recognized and interpreted. Examples of this are:
+\begin{itemize}
+  \item Image classification
+  \item Speech recognition
+  \item Autonomous driving
+\end{itemize}
+
+\subsection{Hierarchical Representation}
+When we feed an image into a deep neural network, the data usually comes in the form of pixel intensity values, often stored as RGB color codes. In this large volume of raw data it is not easy to distinguish between important features and negligible noise. For example if we have a picture of a cat, the network cannot simply recognize such a complicated object based only on raw pixel values it was given.\\
+To solve this problem, we need a way to detect patterns and structures at multiple levels of abstraction. Deep neural networks achieve this through something called compositional inductive bias. This is the assumption that complex patterns can be built by combining simpler, reusable parts. \cite{Compositionalinductivebiases} \\
+Inside a deep neural network this is called hierarchical representation and means that in the lowest layers the network detects very low level-pattern such as edges, which can already be constructed out of a few pixels. While in the middle layers the network then combines the lower level patterns into more complex shapes, like circles or eyes. In the final layers, the network combines these shapes into entire objects, such as a cat (Fig. 13).\newline
+
+\begin{minipage}{1\textwidth}
+\centering
+\includegraphics[width=1\linewidth]{Figure hierachical representation.png}
+    \caption{Deep neural network with hierarchical representation}
+    \label{fig: hierarchical representation}
+\end{minipage}
+\newline 
+
+This means the network is using forward propagation,  where each layer builds on the features extracted by the previous one.
+This structure leads to an exponential number of possible combinations with increasing depth because each detected pattern can be reused to create more complicated ones.
+\newline
+
+We have talked a lot about different kinds of patterns and structures in data. It is important to note that these structures do not always correspond to human interpretable concepts, even though our cat example in figure 13 might suggests they do. In reality, these structures are often abstract mathematical combinations of the input data, optimized for the given objective. This is especially true for features learned automatically by deep networks. In contrast, earlier machine learning approaches used handcrafted attributes, which were designed in a way to be understandable to humans.
+
+
+\subsection{Distributed Representation}
+While hierarchical representation shows how deep networks build abstract concepts from simpler ones, there is another key property that makes them powerful for managing and processing complex data: the use of distributed representation.\\
+In hierarchical representation we saw that we can combine different features in any way, thus creating an exponential number of possible combinations, that we have to represent. If we tried to represent each combination using a separate note we would need an exponential number of nodes in a hidden layer. Distributed representation solves this problem by allowing neurons to participate in many different combinations. 
+\newline
+
+Distributed representation is a way of encoding information where each concept is represented by a pattern of activity across many neurons, and each neuron contributes to many different concepts. This is more flexible and efficient than a one-to-one mapping between neurons and concepts.
+\newline 
+
+One possible example would be a representation where each node indicates the existence or absence of a sub-feature. In a picture of a cat these sub-features could be eyes, ears or tails for instance (Fig. 14).
+As you can see from this example distributed representation works naturally with hierarchical representation because the lower layers create simple reusable features and the combination of those in higher layers represent more complex ones.
+\newline
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{Figure Distributed representation.png}
+    \caption{Deep network with distributed representation}
+    \label{fig:distributed representation}
+\end{figure}
+
+
+From a mathematical standpoint representation learning allows a hidden layer with n nodes to represent up to $O(2^n)$ different patterns because each neuron can be either active or inactive, and all combinations of activations are possible. This is exponentially more than the intuitive one-to-one representation, which only can store $O(n)$ patterns. This exponential growth is one of the reasons deep networks can represent extremely complex functions efficiently \cite[Chapter~3.3]{Representationlearningreviewnew}.
+\newline
+
+Now that we took a look at how distributed representation allows deep neural networks to use data efficiently, we still have to answer the question of how we learn useful representations automatically from data.
+
+
+\subsection{Representation learning}
+When we want a neural network to classify images, the raw input is often complex and lies on a highly non-linear manifold, thus it cannot be easily classified. To make the task manageable, we need to transform the data into a new space where the classes are easier to separate. This ability to discover a non-linear transformation of the data into a more useful form for the task is called representation learning \cite[Chapter~6.3]{bishop2024learning}
+\newline
+Note here that earlier concepts like hierarchical and distributed representation emerge naturally in representation learning. This is because they are highly effective at identifying out patterns in data and producing efficient transformations. Importantly, these structures do not have to be designed by humans but are instead formed automatically by the network because they prove to be the best way to minimize the loss function. We will take a deeper look at loss functions later in this paper in Chapter 4.
+\newline
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+  \begin{center}
+    \includegraphics[width=0.48\textwidth]{Table_Unlabelled_data.png}
+  \end{center}
+  \caption{Unlabelled and labelled data}
+\end{wrapfigure}
+
+\subsubsection{Unlabelled data}
+One of the most powerful aspects of representation learning is that it can make use of unlabelled data. 
+Unlabelled data has multiple advantages over labelled data. One of which is that it is far cheaper to produce because no extra manual effort is needed to label each data input with a corresponding output. Thus, it is often easier to get access to large unlabelled dataset than labelled ones. For example, a camera on a vehicle can generate hours of video data without any labels, while labelling even a fraction of those frames would require significant manual effort (Fig. 15).
+\newline
+
+Representation learning can make use of unlabelled data in several ways. Two common examples are tasks where it has to cluster similar inputs together, which we will see in Chapter 4.6, or reconstruct the input with an auto encoder. \\ 
+With auto encoders the deep network needs to find a way to compress the data into a lower dimensional representation and then reconstruct it. This happens  because of a bottleneck that the developer creates in advance, which could be in the form of one hidden layer with fewer nodes (Fig. 16). This means the network has to find the most important aspects of the data.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Autoencoder with picture.png}
+    \caption{Auto encoder structure}
+    \label{fig:autoencode with picture (Buch chapter 19)}
+\end{figure}\\
+Representation learning is about letting the model find the best way to describe the data, instead of us manually deciding what features to use. This leads to networks that generalize better, require less manual tweaking, and work effectively even when labelled data is limited. \cite{Representationlearningreviewnew}
+\subsection{Transfer learning}
+In many real world scenarios, collecting a large labelled dataset for a specific task is either expensive, time consuming, or nearly impossible. For example, while there are millions of images of everyday objects available online, acquiring images of a rare animal breed or medical disease may be far more challenging. If our task requires such hard to get data, this creates a problem because training a network successfully requires a large dataset.
+\newline
+
+Transfer learning offers a solution to this problem by first training the neural network on a related task that has a lot of available data. This dataset is called the source domain, while the dataset of our actual target task is referred to as the target domain. \cite[Chapter~3]{zhuang2020comprehensivesurveytransferlearning} \\
+Once trained, we use the deep network and adapt it to our specific task by fine-tuning only the last few layers using data from the target domain.\\
+The first part of transfer learning is called pre-training, and in it the network learns to recognize structures in the data as well as useful transformations through of the concept of representation learning.  These transformations are useful for processing our data from the target domain to use it as efficiently as possible. \cite[Chapter~6.3.4]{bishop2024learning}
+\newline
+
+A common real-world example would be training a network on a large dataset for general object recognition (source domain) and then fine-tuning it to recognize cats in images (target domain). The features learned during pre-training, such as edge detectors and shape recognizers, are reused, while the fine-tuning stage adapts the network to focus specifically on features relevant to cats. This process is visualized in figure 17.
+\newline
+
+Often, we only use labelled data from our target domain because the second training phase has a greater impact on the performance of our network, and as we know labelled data is more expensive most of the time. When this is the case, the scenario is called inductive transfer learning.
+The paper ``A Comprehensive Survey on Transfer Learning`` \cite{zhuang2020comprehensivesurveytransferlearning} takes a deeper look into both this topics of categorization of transfer learning and transfer learning itself.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Transfer learning network (1).png}
+    \caption{Transfer learning visualized. (a) A network is first trained on unlabelled data of everyday objects. (b) The first layers of the network (red) are copied from the first task and the final few layers of the network (blue) are retrained on the task of detecting cats. \cite[Chapter~6.3.4]{bishop2024learning}}
+    \label{fig:Transfer learning visualized}
+\end{figure}
+
+\subsection{Contrastive learning}
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{Figure_contrastive_learning.png}
+    \caption{Contrastive learning visualized \cite{atical_contrastivelearning}}
+    \label{fig:Contrasive learning visualized  }
+\end{figure}
+Contrastive learning is a special machine learning technique where the model learns by comparing the input data with each other. In order to compare two samples from our dataset, we have to find a way to weigh them against each other. This is why we define similar inputs as positive and dissimilar inputs as negative pairs. \cite{Le_Khac_2020_Contrastive_Representation}. In contrastive learning we can imagine  our outputs as mapping our data points onto a representation space in a specific location. The deep neural network would try to map positive pairs close together and negative pairs far apart.\\
+
+
+In Figure 18 we can see an example of contrastive learning with a classification task of pictures of cats and dogs. We observe that pictures of cats are mapped close together, the same goes for the pictures of the dogs. In the example this allows us to create a classification of the the pictures using only a linear function indicated by the red line.\newline
+In supervised learning, this mapping means that we do not need an explicit input-output pair, but have to define a data distribution for similar data points and dissimilar ones (positive and negative pairs). This leads to the fact that we don’t directly use the output label in the same way as in normal classification.
+This also means that the error function is defined with respect to other data points rather than being calculated independently for each input–output pair. It must also be designed in a way to encourage the proximity of positive pairs as well as spacing between negative pairs\cite[Chapter~6.3.5]{bishop2024learning} .
+\newline
+
+Contrastive learning can also be applied to unlabelled data. In this case, because we do not know which other data points should be considered positive or negative pairs, an commonly used method is instance discrimination. This technique creates new data points from existing ones by adding some form of distortion to the data.\\
+In the example of images this could be a rotation, a color shift or a cutout. New data points that originate from the same input are then treated as positive pairs and all other inputs are considered negative pairs. This allows our network to learn how to map similar images together without the need of labels.\\ 
+One limitation of this approach is that very similar images that happen to come from different original inputs may still be considered negative pairs, potentially harming performance.\\
+\section{Error Functions}
+
+
+An error function is a way of telling a learning algorithm how far off its predictions are from the correct answers. It acts like a scorekeeper during training, the higher the error, the more the model needs to adjust its weights. Different tasks use different error functions. Choosing the right error function is important, as it directly shapes how the model learns and what “good performance” means during training. In this part we will have a look at a few examples.
+\newline
+
+Error functions can be categorized into regression and classification problems. 
+
+\subsection{Regression }
+
+Regression is a learning method used to predict continuous values, like temperature or height. The error function measures how much the predictions deviate from the actual target. To compare the target value with the current prediction, we can see the prediction as a normal distribution (Fig. 19):
+\[p(t \mid x, w) = \mathcal{N}\big(t \mid y(x, w), \sigma^2\big)\]
+
+In this case $t$ is our target value and our x-axis, $y(x,w)$ is our outcome of the activation-function of the specific node with its weight $w$ and one trainings input-data-point $x$. It serves as the mean of the normal distribution. In addition we have our variance $\sigma^2$, that spreads the distribution by the uncertainty. 
+\begin{minipage}{1\textwidth}
+\centering
+\includegraphics[width=\linewidth]{NormalDist.png}
+\captionof{figure}{Normal Distribution}
+\end{minipage} 
+\newline
+
+Now to make it generalized for all our training-points $x_{i}$ and therefore designated targets $t_{i}$. We will take the product from all distributions. That will serve us as the likelihood-function for our node: 
+\[
+p(\mathbf{t} \mid \mathbf{x}, w) = \prod_{i=1}^N p(t_i \mid x_i, w)
+\]
+
+If we now try to maximize $p(\mathbf{t} \mid \mathbf{x}, w)$, by adapting the weight $w$ we will get our designated weight for our neural network. However, directly maximizing this product over all training samples is computationally difficult to process. Therefore, the problem is reformulated using the negative log-likelihood, which transforms the product into a sum and makes optimization via gradient descent feasible \cite[Chapter~7]{bishop2024learning}
+to solve this issue, we use the negative log-likelihood because it transforms the task of maximizing the likelihood into a standard minimization problem, which is how most machine learning optimization is done. Taking the log also changes the product of probabilities into a sum, making the math simpler and avoiding numerical problems with very small numbers. The negative sign just makes sure we are minimizing instead of maximizing. 
+\[
+-\ln p(\mathbf{t} \mid \mathbf{x}, w) 
+= \frac{N}{2} \ln\big(2\pi\sigma^2\big) 
++ \frac{1}{2\sigma^2} \sum_{n=1}^N \big(t_n - y(x_n, w)\big)^2
+\]
+Taking the negative log-likelihood also transforms the likelihood function to be split into a part that calculates the squared loss: $\frac{1}{2\sigma^2} \sum_{n=1}^N \big(t_n - y(x_n, w)\big)^2$ and a part that tells us about the noise-contribution: $\frac{N}{2} \ln\big(2\pi\sigma^2\big)$. To minimize our function, we split it into these two parts. We first take our mean-squared error function and try to minimize it via gradient descent, to find our designated weight. 
+\[
+E(w) = \frac{1}{2} \sum_{n=1}^N \big( y(x_n, w) - t_n \big)^2
+\]
+
+Our found $w$ is then placed, into the mean-squared error for the variance. The outcome of our variance then describes our certainty of the $w$ we choose. 
+
+\[
+\sigma^{2*} = \frac{1}{N} \sum_{n=1}^N \big( y(x_n, w^*) - t_n \big)^2
+\]
+\cite[Chapter~6.4.1]{bishop2024learning} 
+
+
+\subsection{Binary classification}
+
+Binary classification models predict the probability of one of two classes, like ``sick`` or ``healthy``, ``spam`` or ``no spam``.
+
+In this case we have to change our likelihood function, to fit into a binary problem. A good way to describe a binary probability is the Bernoulli-distribution:
+
+\[
+p(t \mid x, w) = y(x,w)^t(1-y(x,w))^{1-t}
+\]
+
+As in the last example (4.1) $y$ stands for the activation-function, $w$ the weight, $x$ the trainings data and $t$ the target value. But as we know we have a binary classification and therefore our activation-function also has to fit this distribution. We choose the sigmoid function as it mirrors the binary  properties (2.2). From this point on it's the same procedure as in the first example: negative log likelihood and minimizing it.
+\[
+E(w) = -\sum_{n=1}^N \left[ t_n \ln y(x_n, w) + (1 - t_n) \ln (1 - y(x_n, w)) \right] 
+\]
+\cite[Chapter~6.4.2]{bishop2024learning} 
+\subsection{Multi-Class classification}
+
+In multi-class classification, the goal is to assign an input to exactly one class out of three or more possible classes. For example to classify whether it's cat, a giraffe or a monkey.  
+
+Here, the likelihood function is adapted to handle \(K\) classes, using a 1 of \(K\) coding scheme for the targets. The 1-of-\(K\) \cite[Chapter~6.4.3]{bishop2024learning} coding scheme, also called one-hot encoding, represents the target as a vector of length \(K\) with a single 1 at the position of the correct class and 0s elsewhere for example:  \([0,0,1,0]\) for class three. The natural choice for the output activation is the softmax function (2.2):  
+
+\[
+y_k(x,w) = \frac{\exp(a_k(x,w))}{\sum_{j=1}^K \exp(a_j(x,w))}
+\]  
+
+This ensures all outputs are in the range 0 to 1 and sum to 1, so they can be interpreted as probabilities. The corresponding error function is the multi-class cross-entropy \cite{mao2023crossentropylossfunctionstheoretical}:  
+
+\[
+E(w) = -\sum_{n=1}^N \sum_{k=1}^K t_{nk} \ln y_k(x_n, w)
+\]  
+
+where \(t_{nk} = 1\) if sample \(n\) belongs to class \(k\), otherwise \(0\). Then again the same procedure as in the last examples.
+\cite[Chapter~6.4.3]{bishop2024learning} 
+\section{Mixture density models}
+In this chapter, we look at a special kind of deep neural network. So far, we have mostly dealt with problems where many different inputs map to one correct output category, a so called many-to-one mapping. However, not every real-world problem fits this pattern.
+\newline
+
+Let us imagine a problem where we want our network to determine the weight of a cat given a picture of its face. In this instance it is not easy to determine the right answer because there are many factors that play part in the solution. And many of which we cannot observe just from a picture of the face, so there are many possible outputs. This is an example of a one-to-many mapping.
+\newline
+
+One way to handle this is to have the network output the parameters of a probability distribution instead of a single prediction. For example, by dedicating one output to the mean and one to the variance, the network can produce a Gaussian distribution. This allows the model to return not just one predicted value but a full distribution of possible outcomes.\\
+If the true probability distribution is not Gaussian however this approach still produces inaccurate predictions. You can see how this is the case in our example in figure 20.1 and how the Gaussian cannot properly represent the true distribution.\
+Thus we need some method to represent a more complex type of probability distribution.
+\begin{figure}[h!]
+  \centering
+  \subfloat[Figure 20.1]{\includegraphics[width=0.5\textwidth]{Density distribution mixture density models 1 (1).png}\label{fig:f1}}
+  \hfill
+  \subfloat[Figure 20.2]{\includegraphics[width=0.5\textwidth]{Density distribution mixture density models 2 (1).png}\label{fig:f2}}
+  \caption{Density distributions}
+\end{figure}
+\\
+\subsection{Gaussian Mixture Models}
+This motivates the idea of replacing the single Gaussian distribution with a mixture of Gaussians, which have the flexibility to model complex distribution functions. \cite{Bishop1994MixtureDN}. A Gaussian Mixture Model can represent the probability density function as: 
+\[
+p(x)=\sum^K_{k=1}\pi_k*N(\mu_k(x),\sigma^2_k(x))
+\]
+Where $\pi_k$ represents the factor or weight of the separate normal distributions which are each determined by the variables $\mu_k$ and $\sigma^2_k$. \cite{Bishop1994MixtureDN}\\
+
+In order for $p(x)$ to be a probability distribution the area under the curve has to be equal to one, which can be accomplished by the constrain.
+\[
+\sum_{k=1}^K\pi_k=1,\ \ \ \ \ \ \ 0\le\pi_k\le 1
+\]
+
+In Figure 20.2 we can see how we can more accurately represent the real probability distribution of our example using a combination of Gaussian distributions. This shows how we can use mixture density networks to improve the quality of our outputs greatly.\\ 
+In order for our network to be able to represent the two functions (blue and green in figure 20.2) we would need 6 outputs because each Gaussian distribution has 3 variables. An example of this mixture density network and the meaning of its outputs can be seen in figure 21.
+\newline
+
+In general in order for our network to be able to represent a distribution consisting of $K$ Gaussian distributions it has to have $K$ outputs representing $\pi_k \forall 1\le k\le K$ as well as $K$ outputs representing $\sigma_k \forall 1\le k\le K$. Additionally the network has to output $K$ output vectors $\mu_k$ which all have the dimension of L, determined by the task at hand. Meaning the number of output can be calculated using $Number\ of\ outputs= (L+2)*K$ \cite{bishop2024learning}.\\ 
+This number of K has to be chosen with caution. A to small $K$ leads to a poor representation  of the data because the function is not flexible enough. While a too large value of $K$ creates the problem of overfitting, leading to a high test loss.\\
+\subsection{Beyond Gaussian Distributions}
+
+Now that we’ve seen how Gaussian distributions can help us improve the network's predictions, it's also important to mention that mixture density networks are not limited to Gaussian distributions. The same idea can be used with other types of probability distributions.
+\newline
+
+For example, let’s say we want to predict how many taxi rides will happen in the next 15 minutes. Since we are dealing with a number of events, meaning a count, a Poisson distribution is better here than a Gaussian. But depending on the time of day, weather, or day of the week, the number of taxi rides can be very different. Thus, one single Poisson distribution is often not enough to describe all possibilities accurately. \\
+A solution to this problem is to use a mixture of Poisson distributions. That way, the network can learn different Poisson rates for different situations, like one for busy hours and one for quiet times. Like in the cat-weight example, there are several possible correct outputs.
+\newline
+
+This shows that mixture density networks can be used with many different distributions, not just Gaussians. The only requirement is that the distribution has a formula that allows the network to calculate how likely a prediction is \cite{Bishop1994MixtureDN}.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{Mixture model example (1).png}
+    \caption{Mixture density network example}
+    \label{fig:Mixture model example}
+\end{figure}
+\newpage
+\section{Conclusion}
+
+This report reviewed key ideas in deep learning with an emphasis on clear, practical understanding. We began with the limits of fixed basis functions and noted that many data sets concentrate near lower dimensional structures. This led to the idea of learning features directly from data.\newline
+
+We then described multilayer networks, the role of common activation functions such as ReLU, sigmoid, and softmax, and the presence of weight space symmetries that do not change the input to output mapping.\newline
+
+A central theme was representation learning. Deep models learn hierarchical and distributed representations that make complex tasks easier for simple classifiers or regressors. These representations support transfer learning, which reduces data needs for new tasks, and contrastive learning, which uses unlabelled data by specifying which pairs should be similar and which should be different.\newline
+
+We linked modeling assumptions to training objectives. Squared error corresponds to Gaussian assumptions in regression, and cross entropy corresponds to Bernoulli or categorical models in classification. For tasks with multiple plausible targets, mixture density networks model the output as a distribution instead of a single value.\newline
+
+The main practical points are to match the loss to the data generating process, choose activations that optimize reliably, inspect learned representations to verify that the model uses the expected information, and quantify uncertainty when appropriate. It is also important to watch for overfitting, dataset shift, calibration issues, and computational cost, and to evaluate not only accuracy but also the quality of uncertainty estimates.\newline
+
+This summary followed Chapter 6 of \emph{Deep Learning: Foundations and Concepts} by Christopher M.\ Bishop and Hugh Bishop \cite{bishop2024learning} and aimed to present its core ideas in a concise and accessible way for students.
+
+
+\newpage
+\printbibliography
+\end{document}

@@ -1,0 +1,607 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{Representationlearningreviewnew}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=ccec1ccd2e1aa86960eb2e872c6b7020}{%
+           family={Courville},
+           familyi={C\bibinitperiod},
+           given={Aaron},
+           giveni={A\bibinitperiod}}}%
+        {{hash=da21e966c02c3cfd33d74369c7435c1a}{%
+           family={Vincent},
+           familyi={V\bibinitperiod},
+           given={Pascal},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{54af866264cacba174612c82da34a2d7}
+      \strng{fullhash}{54af866264cacba174612c82da34a2d7}
+      \strng{fullhashraw}{54af866264cacba174612c82da34a2d7}
+      \strng{bibnamehash}{54af866264cacba174612c82da34a2d7}
+      \strng{authorbibnamehash}{54af866264cacba174612c82da34a2d7}
+      \strng{authornamehash}{54af866264cacba174612c82da34a2d7}
+      \strng{authorfullhash}{54af866264cacba174612c82da34a2d7}
+      \strng{authorfullhashraw}{54af866264cacba174612c82da34a2d7}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.LG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Representation Learning: A Review and New Perspectives}
+      \field{year}{2014}
+      \verb{eprint}
+      \verb 1206.5538
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1206.5538
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1206.5538
+      \endverb
+    \endentry
+    \entry{Bishop1994MixtureDN}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=9dfd0135a5e80aa6d81cea2c10fb7f73}{%
+           family={Bishop},
+           familyi={B\bibinitperiod},
+           given={Christopher\bibnamedelima M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{fullhash}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{fullhashraw}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{bibnamehash}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{authorbibnamehash}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{authornamehash}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{authorfullhash}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \strng{authorfullhashraw}{9dfd0135a5e80aa6d81cea2c10fb7f73}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Mixture density networks}
+      \field{year}{1994}
+      \verb{urlraw}
+      \verb https://api.semanticscholar.org/CorpusID:118227751
+      \endverb
+      \verb{url}
+      \verb https://api.semanticscholar.org/CorpusID:118227751
+      \endverb
+    \endentry
+    \entry{bishop2024learning}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=9dfd0135a5e80aa6d81cea2c10fb7f73}{%
+           family={Bishop},
+           familyi={B\bibinitperiod},
+           given={Christopher\bibnamedelima M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=9ca7f36f884f509df3d999cc286274b4}{%
+           family={Bishop},
+           familyi={B\bibinitperiod},
+           given={Hugh},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer International Publishing}%
+      }
+      \strng{namehash}{3911479a04ac6ac89bde53ed50604061}
+      \strng{fullhash}{3911479a04ac6ac89bde53ed50604061}
+      \strng{fullhashraw}{3911479a04ac6ac89bde53ed50604061}
+      \strng{bibnamehash}{3911479a04ac6ac89bde53ed50604061}
+      \strng{authorbibnamehash}{3911479a04ac6ac89bde53ed50604061}
+      \strng{authornamehash}{3911479a04ac6ac89bde53ed50604061}
+      \strng{authorfullhash}{3911479a04ac6ac89bde53ed50604061}
+      \strng{authorfullhashraw}{3911479a04ac6ac89bde53ed50604061}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-031-45468-4}
+      \field{title}{Deep Learning: Foundations and Concepts}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1007/978-3-031-45468-4
+      \endverb
+    \endentry
+    \entry{dubey2022activationfunctionsdeeplearning}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=422723c10889e09025fbdd6ae3b2559c}{%
+           family={Dubey},
+           familyi={D\bibinitperiod},
+           given={Shiv\bibnamedelima Ram},
+           giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=2c68c1374ed7bb2269d600aea9110cb4}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Satish\bibnamedelima Kumar},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=743368b5332faa87b8fa6727a05a6756}{%
+           family={Chaudhuri},
+           familyi={C\bibinitperiod},
+           given={Bidyut\bibnamedelima Baran},
+           giveni={B\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{fullhash}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{fullhashraw}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{bibnamehash}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{authorbibnamehash}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{authornamehash}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{authorfullhash}{82262550a40dbc6f066e7d2314dd824e}
+      \strng{authorfullhashraw}{82262550a40dbc6f066e7d2314dd824e}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.LG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Activation Functions in Deep Learning: A Comprehensive Survey and Benchmark}
+      \field{year}{2022}
+      \verb{eprint}
+      \verb 2109.14545
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2109.14545
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2109.14545
+      \endverb
+    \endentry
+    \entry{atical_contrastivelearning}{online}{}{}
+      \name{author}{3}{}{%
+        {{hash=801ca70c89f3be997d6b24b2812eb3ab}{%
+           family={HaoChen},
+           familyi={H\bibinitperiod},
+           given={Jeff\bibnamedelima Z.},
+           giveni={J\bibinitperiod\bibinitdelim Z\bibinitperiod}}}%
+        {{hash=f82aaeda30fe4e41d8d329eafa383e52}{%
+           family={Wei},
+           familyi={W\bibinitperiod},
+           given={Colin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=5bd4a91e09b499d15e82bc929acf1e34}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Tengyu},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Stanford AI Lab Blog}%
+      }
+      \strng{namehash}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{fullhash}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{fullhashraw}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{bibnamehash}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{authorbibnamehash}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{authornamehash}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{authorfullhash}{09792486ace12d9e0268e6082df8d2c1}
+      \strng{authorfullhashraw}{09792486ace12d9e0268e6082df8d2c1}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{4}
+      \field{note}{Accessed: 2025-08-19}
+      \field{title}{Understanding Deep Learning Algorithms that Leverage Unlabeled Data, Part 2: Contrastive Learning}
+      \field{year}{2022}
+      \verb{urlraw}
+      \verb https://ai.stanford.edu/blog/understanding-contrastive-learning/
+      \endverb
+      \verb{url}
+      \verb https://ai.stanford.edu/blog/understanding-contrastive-learning/
+      \endverb
+    \endentry
+    \entry{pixelmona2015}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e7847c5b2f69207be7e687f7d15767d5}{%
+           family={Jordan},
+           familyi={J\bibinitperiod},
+           given={Sally},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {The Open University Blog}%
+      }
+      \strng{namehash}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{fullhash}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{fullhashraw}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{bibnamehash}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{authorbibnamehash}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{authornamehash}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{authorfullhash}{e7847c5b2f69207be7e687f7d15767d5}
+      \strng{authorfullhashraw}{e7847c5b2f69207be7e687f7d15767d5}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{1}
+      \field{note}{Zugriff: 2025-08-20}
+      \field{title}{Pixelmona (Bild)}
+      \field{year}{2015}
+      \verb{urlraw}
+      \verb https://www.open.ac.uk/blogs/SallyJordan/wp-content/uploads/2015/01/pixelmona.jpg
+      \endverb
+      \verb{url}
+      \verb https://www.open.ac.uk/blogs/SallyJordan/wp-content/uploads/2015/01/pixelmona.jpg
+      \endverb
+    \endentry
+    \entry{Le_Khac_2020_Contrastive_Representation}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=ce533edf78a0b5d57bfd36e8fcadf59a}{%
+           family={Le-Khac},
+           familyi={L\bibinithyphendelim K\bibinitperiod},
+           given={Phuc\bibnamedelima H.},
+           giveni={P\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=ac6ffeb30989b6e481e661e910981363}{%
+           family={Healy},
+           familyi={H\bibinitperiod},
+           given={Graham},
+           giveni={G\bibinitperiod}}}%
+        {{hash=64e8f041696dfed369345414491cfe33}{%
+           family={Smeaton},
+           familyi={S\bibinitperiod},
+           given={Alan\bibnamedelima F.},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Institute of Electrical}%
+        {Electronics Engineers (IEEE)}%
+      }
+      \strng{namehash}{723e68297974dd6817ec8d242e1617c4}
+      \strng{fullhash}{723e68297974dd6817ec8d242e1617c4}
+      \strng{fullhashraw}{723e68297974dd6817ec8d242e1617c4}
+      \strng{bibnamehash}{723e68297974dd6817ec8d242e1617c4}
+      \strng{authorbibnamehash}{723e68297974dd6817ec8d242e1617c4}
+      \strng{authornamehash}{723e68297974dd6817ec8d242e1617c4}
+      \strng{authorfullhash}{723e68297974dd6817ec8d242e1617c4}
+      \strng{authorfullhashraw}{723e68297974dd6817ec8d242e1617c4}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{2169-3536}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{Contrastive Representation Learning: A Framework and Review}
+      \field{volume}{8}
+      \field{year}{2020}
+      \field{pages}{193907\bibrangedash 193934}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1109/access.2020.3031549
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1109/ACCESS.2020.3031549
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1109/ACCESS.2020.3031549
+      \endverb
+    \endentry
+    \entry{mammone2009support_vector_machine}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=85ddd5b75c56b8a4c2c209fd0e73353d}{%
+           family={Mammone},
+           familyi={M\bibinitperiod},
+           given={Alessia},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{fullhash}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{fullhashraw}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{bibnamehash}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{authorbibnamehash}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{authornamehash}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{authorfullhash}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \strng{authorfullhashraw}{85ddd5b75c56b8a4c2c209fd0e73353d}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{WIREs Computational Statistics}
+      \field{month}{11}
+      \field{number}{3}
+      \field{title}{Support vector machines}
+      \field{volume}{1}
+      \field{year}{2009}
+      \field{pages}{283\bibrangedash 289}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1002/wics.49
+      \endverb
+    \endentry
+    \entry{mao2023crossentropylossfunctionstheoretical}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=2876e562d6f876f6d3b26ab981cd24a5}{%
+           family={Mao},
+           familyi={M\bibinitperiod},
+           given={Anqi},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8298c87c77cd46a5b2b7e799ba087945}{%
+           family={Mohri},
+           familyi={M\bibinitperiod},
+           given={Mehryar},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a2628ba323f4509b2d8e4b2ebb6a104c}{%
+           family={Zhong},
+           familyi={Z\bibinitperiod},
+           given={Yutao},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{3cbd5268400a37871621c4f140b0462a}
+      \strng{fullhash}{3cbd5268400a37871621c4f140b0462a}
+      \strng{fullhashraw}{3cbd5268400a37871621c4f140b0462a}
+      \strng{bibnamehash}{3cbd5268400a37871621c4f140b0462a}
+      \strng{authorbibnamehash}{3cbd5268400a37871621c4f140b0462a}
+      \strng{authornamehash}{3cbd5268400a37871621c4f140b0462a}
+      \strng{authorfullhash}{3cbd5268400a37871621c4f140b0462a}
+      \strng{authorfullhashraw}{3cbd5268400a37871621c4f140b0462a}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.LG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Cross-Entropy Loss Functions: Theoretical Analysis and Applications}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb 2304.07288
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2304.07288
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2304.07288
+      \endverb
+    \endentry
+    \entry{navon2023learning_in_deep_weight_spaces}{misc}{}{}
+      \name{author}{6}{}{%
+        {{hash=55ba85e52d0b3c82e522095628337944}{%
+           family={Navon},
+           familyi={N\bibinitperiod},
+           given={Aviv},
+           giveni={A\bibinitperiod}}}%
+        {{hash=dbf62f815c9aa24520862d99b6f6dcda}{%
+           family={Shamsian},
+           familyi={S\bibinitperiod},
+           given={Aviv},
+           giveni={A\bibinitperiod}}}%
+        {{hash=93dcee17b3bba37d7cffdc16c5737004}{%
+           family={Achituve},
+           familyi={A\bibinitperiod},
+           given={Idan},
+           giveni={I\bibinitperiod}}}%
+        {{hash=774363a016fd944af7f7d68c4b480db1}{%
+           family={Fetaya},
+           familyi={F\bibinitperiod},
+           given={Ethan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=cb9892f91608c4c90c4bd75db5266cdf}{%
+           family={Chechik},
+           familyi={C\bibinitperiod},
+           given={Gal},
+           giveni={G\bibinitperiod}}}%
+        {{hash=be2fd48b9f5e80afe451a8af9d546472}{%
+           family={Maron},
+           familyi={M\bibinitperiod},
+           given={Haggai},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{11b268b0d16d9ff22a416536de8a9b90}
+      \strng{fullhash}{a2c849ba78fe6878e814eec625028523}
+      \strng{fullhashraw}{a2c849ba78fe6878e814eec625028523}
+      \strng{bibnamehash}{11b268b0d16d9ff22a416536de8a9b90}
+      \strng{authorbibnamehash}{11b268b0d16d9ff22a416536de8a9b90}
+      \strng{authornamehash}{11b268b0d16d9ff22a416536de8a9b90}
+      \strng{authorfullhash}{a2c849ba78fe6878e814eec625028523}
+      \strng{authorfullhashraw}{a2c849ba78fe6878e814eec625028523}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.LG}
+      \field{eprinttype}{arXiv}
+      \field{title}{Equivariant Architectures for Learning in Deep Weight Spaces}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb 2301.12780
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2301.12780
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2301.12780
+      \endverb
+    \endentry
+    \entry{Compositionalinductivebiases}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=474ffd79ffbc1c65c4afc8dc8ae05564}{%
+           family={Schulz},
+           familyi={S\bibinitperiod},
+           given={Eric},
+           giveni={E\bibinitperiod}}}%
+        {{hash=5c7ff02e1f8b4c4aa7bfddece14f23d2}{%
+           family={Tenenbaum},
+           familyi={T\bibinitperiod},
+           given={Joshua\bibnamedelima B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=834f50f5d5a332c21effd10f07daf79e}{%
+           family={Duvenaud},
+           familyi={D\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=aa2bcefbbebd7fcf69edad382bc0f765}{%
+           family={Speekenbrink},
+           familyi={S\bibinitperiod},
+           given={Maarten},
+           giveni={M\bibinitperiod}}}%
+        {{hash=947b5ff2e5969eafe5136b3e017c5c01}{%
+           family={Gershman},
+           familyi={G\bibinitperiod},
+           given={Samuel\bibnamedelima J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{6eb1262d20909867ce55dc90d9415440}
+      \strng{fullhash}{afda062675daf2ffad8495b997951354}
+      \strng{fullhashraw}{afda062675daf2ffad8495b997951354}
+      \strng{bibnamehash}{6eb1262d20909867ce55dc90d9415440}
+      \strng{authorbibnamehash}{6eb1262d20909867ce55dc90d9415440}
+      \strng{authornamehash}{6eb1262d20909867ce55dc90d9415440}
+      \strng{authorfullhash}{afda062675daf2ffad8495b997951354}
+      \strng{authorfullhashraw}{afda062675daf2ffad8495b997951354}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{How do people recognize and learn about complex functional structure? Taking inspiration from other areas of cognitive science, we propose that this is achieved by harnessing compositionality: complex structure is decomposed into simpler building blocks. We formalize this idea within the framework of Bayesian regression using a grammar over Gaussian process kernels, and compare this approach with other structure learning approaches. Participants consistently chose compositional (over non-compositional) extrapolations and interpolations of functions. Experiments designed to elicit priors over functional patterns revealed an inductive bias for compositional structure. Compositional functions were perceived as subjectively more predictable than non-compositional functions, and exhibited other signatures of predictability, such as enhanced memorability and reduced numerosity. Taken together, these results support the view that the human intuitive theory of functions is inherently compositional.}
+      \field{issn}{0010-0285}
+      \field{journaltitle}{Cognitive Psychology}
+      \field{title}{Compositional inductive biases in function learning}
+      \field{volume}{99}
+      \field{year}{2017}
+      \field{pages}{44\bibrangedash 79}
+      \range{pages}{36}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.cogpsych.2017.11.002
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0010028517301743
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0010028517301743
+      \endverb
+      \keyw{Function learning,Pattern recognition,Compositionality,Structure search,Gaussian process}
+    \endentry
+    \entry{smilkov2020tensorflow_playground}{online}{}{}
+      \name{author}{2}{}{%
+        {{hash=bb2e0dfdbba1fad9c1db3218456c7bd8}{%
+           family={Smilkov},
+           familyi={S\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=21e186e707ee8b7df883fdc389699ca1}{%
+           family={Carter},
+           familyi={C\bibinitperiod},
+           given={Shan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Google (TensorFlow project)}%
+      }
+      \strng{namehash}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{fullhash}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{fullhashraw}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{bibnamehash}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{authorbibnamehash}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{authornamehash}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{authorfullhash}{253af2d1507a121d4d332c1e2cc65e78}
+      \strng{authorfullhashraw}{253af2d1507a121d4d332c1e2cc65e78}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Visualisierungen verwendet am 2025-08-20}
+      \field{title}{TensorFlow Playground (interactive neural network visualization)}
+      \field{year}{2020}
+      \verb{urlraw}
+      \verb https://playground.tensorflow.org/
+      \endverb
+      \verb{url}
+      \verb https://playground.tensorflow.org/
+      \endverb
+    \endentry
+    \entry{zhuang2020comprehensivesurveytransferlearning}{misc}{}{}
+      \name{author}{8}{}{%
+        {{hash=f80c633bdaeb37dfe8ee7a8562a118b0}{%
+           family={Zhuang},
+           familyi={Z\bibinitperiod},
+           given={Fuzhen},
+           giveni={F\bibinitperiod}}}%
+        {{hash=1170a654922724ea47c36d0961bcdba3}{%
+           family={Qi},
+           familyi={Q\bibinitperiod},
+           given={Zhiyuan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=ccc5fede6d425151794d6eabaefb1f08}{%
+           family={Duan},
+           familyi={D\bibinitperiod},
+           given={Keyu},
+           giveni={K\bibinitperiod}}}%
+        {{hash=65b14154afccb41d2c3d56f51927c049}{%
+           family={Xi},
+           familyi={X\bibinitperiod},
+           given={Dongbo},
+           giveni={D\bibinitperiod}}}%
+        {{hash=b76935a05c886aa24f9e3861344c420c}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Yongchun},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=9b711e1aff9a8c67d1eb39bca853aa41}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Hengshu},
+           giveni={H\bibinitperiod}}}%
+        {{hash=aa0c7ab0b9dad5902ab8fc501f57cd77}{%
+           family={Xiong},
+           familyi={X\bibinitperiod},
+           given={Hui},
+           giveni={H\bibinitperiod}}}%
+        {{hash=7c27f1b2b48feefb0593a05e9c6a8b12}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Qing},
+           giveni={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{280ac335acbe982cf6197f52ba0caff1}
+      \strng{fullhash}{1bdcca6dad1bcac9c936c6829c869185}
+      \strng{fullhashraw}{1bdcca6dad1bcac9c936c6829c869185}
+      \strng{bibnamehash}{280ac335acbe982cf6197f52ba0caff1}
+      \strng{authorbibnamehash}{280ac335acbe982cf6197f52ba0caff1}
+      \strng{authornamehash}{280ac335acbe982cf6197f52ba0caff1}
+      \strng{authorfullhash}{1bdcca6dad1bcac9c936c6829c869185}
+      \strng{authorfullhashraw}{1bdcca6dad1bcac9c936c6829c869185}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.LG}
+      \field{eprinttype}{arXiv}
+      \field{title}{A Comprehensive Survey on Transfer Learning}
+      \field{year}{2020}
+      \verb{eprint}
+      \verb 1911.02685
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1911.02685
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1911.02685
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

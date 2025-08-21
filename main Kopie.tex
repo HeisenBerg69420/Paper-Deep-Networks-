@@ -1,0 +1,174 @@
+\documentclass{article}
+\usepackage[a4paper,
+            width=150mm,
+            top=35mm,
+            bottom=35mm,
+            marginparwidth=25mm,
+            headheight=5mm,
+            headsep=10mm,
+            footskip=15mm,
+            hcentering]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{wrapfig}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{subfig}
+\usepackage{biblatex}
+\addbibresource{literatur.bib}
+\title{Paper Entwurf}
+\author{Alex van Allen}
+\date{August 2025}
+
+\begin{document}
+
+\maketitle
+\section{}
+\section{}
+\section{}
+\section{Deep Neural Networks}
+Before diving into deep neural networks (DNN), let’s clarify what they are and how they differ from other neural networks.\\
+A DNN is a type of multilayer neural network with enough hidden layers to model complex, non-linear relationships between inputs and outputs. The term “deep” refers to the number of layers through which data passes, each adding a new level of feature transformation which we will see in 4.2 and 4.3.
+
+\subsection{Why use deep neural networks and what are their advantages}
+Like we already said, deep neural networks allow us to perform more advanced and specialized tasks.
+One advantage of Multilayer networks in regard to shallow networks is their efficiency at handling complicated task. Meaning for instance it can reduce the number of needed variables needed in comparison to a shallow network. Let us look at an example where we want to calculate: $$f(x,y)=\begin{cases}x+y&\text{if } x> 0\ and\ y>0\\0,&\text{otherwise} \end{cases}$$
+A network with only one hidden layer would struggle to handle the “if” condition directly. It would require many neurons to approximate the decision boundary and the different output cases accurately. In contrast, adding just a few more hidden layers allows the network to represent this function with significantly fewer variables. We will see how it accomplishes this in the chapter of hierarchical and representation learning \\\\
+Deep neural networks are widely used in areas where complex data patterns need to be recognized and interpreted. Examples of this are:
+\begin{itemize}
+  \item Image classification
+  \item Speech recognition
+  \item Autonomous driving
+\end{itemize}
+
+
+
+\newpage
+\subsection{Hierarchical Representation}
+When we feed an image into a deep neural network, the data usually comes in the form of pixel intensity values, often stored as RGB colour codes. In this large volume of raw data it is not easy to distinguish between important features and negligible noise. For example if we have a picture of a cat, the network can not simply recognize such a complicated object based only on raw pixel values it was given.\\
+To solve this problem, we need a way to detect patterns and structures at multiple levels of abstraction. Deep neural networks achieve this through something called compositional inductive bias. This is the assumption that complex patterns can be built by combining simpler, reusable parts. \\
+Inside a deep neural network this is called hierarchical representation and means that in the lowest layers the network detects very low level-pattern such as edges, which can already be constructed out of a few pixels. While in the middle layers the network then combines the lower level patterns into more complex shapes, like circles or eyes. In the final layers, the network combines these shapes into entire objects, such as a cat (Fig. 4.1).\\
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Figure hierachical representation.png}
+    \caption{Deep neural network with hierarchical representation}
+    \label{fig: hierachical representation}
+\end{figure}
+This means the network is using forward propagation,  where each layer builds on the features extracted by the previous one.
+This structure leads to an exponential number of possible combinations with increasing depth because each detected pattern can be reused to create more complicated ones.
+\\\\
+We have talked a lot about different kinds of patterns and structures in data. It is important to note that these structures do not always correspond to human interpretable concepts, even though our cat example in Fig 4.1 might suggests they do. In reality, these structures are often abstract mathematical combinations of the input data, optimized for the given objective. This is especially true for features learned automatically by deep networks. In contrast, earlier machine learning approaches used hand crafted attributes, which were designed in a way to be understandable to humans.
+
+\newpage
+\subsection{Distributed Representation}
+While hierarchical representation shows how deep networks build abstract concepts from simpler ones, there is another key property that makes them powerful for managing and processing complex data: the use of distributed representation.\\
+In hierarchical representation we saw that we can combine different features in any way, thus creating an exponential number of possible combinations, that we have to represent. If we tried to represent every combination in one note we would also need an exponential number of nodes in a hidden layer. Distributed representation solves this problem by allowing neurons to participate in many different combinations. \\
+So distributed representation is a way of encoding information where each concept is represented by a pattern of activity across many neurons, and each neuron contributes to many different concepts. This is more flexible and efficient than a one-to-one mapping between neurons and concepts.
+\\\\
+One possible example would be a representation where each node indicates the existence or absence of a sub-feature. In a picture of a cat these sub-features could be eyes, ears or tails for instance. \\
+As you can see from this example distributed representation works naturally with hierarchical representation because the lower layers create simple reusable features and the combination of those in higher layers represent more complex ones.\\ 
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{Figure Distributed representation.png}
+    \caption{Deep network with distributed representation}
+    \label{fig:distributed representation}
+\end{figure}
+From a mathematical standpoint representation learning allows an hidden layer with n nodes to represent up to $O(2^n)$ different pattern because each neuron can be either active or inactive, and all combinations of activations are possible. This is exponentially more then the intuitive one-to-one representation, which only can store $O(n)$ patterns. This exponential growth is one of the reasons deep networks can represent extremely complex functions efficiently (https://arxiv.org/abs/1206.5538).
+\\\\
+Now that we took a look at how distributed representation allow deep neural networks to use data efficiently, we still have to answer the question of how do we learn useful representations automatically from data.
+\newpage
+\subsection{Representation learning}
+When we want a neural network to classify images, the raw input is often complex and lies on a highly non-linear manifold, thus it cannot be easily classified. To make the task manageable, we need to transform the data into a new space where the classes are easier to separate. This ability to discover a non-linear transformation of the data into a more useful form for the task is called representation learning (Chapter 6.3.3) \\
+Note here that earlier concepts like hierarchical and distributed representation emerge naturally in representation learning. This is because they are highly effective at identifying out patterns in data and producing efficient transformations. Importantly, these structures do not have to be designed by humans but are instead formed automatically by the network because they prove to be the best way to minimize the loss function. We will take a deeper look at loss functions later in this paper in Chapter 6.\\\\
+
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+  \begin{center}
+    \includegraphics[width=0.48\textwidth]{Table_Unlabelled_data.png}
+  \end{center}
+  \caption{Unlabelled and labelled data}
+\end{wrapfigure}
+\subsubsection{Unlabelled data}
+One of the most powerful aspects of representation learning is that it can make use of unlabelled data. 
+Unlabelled data has multiple advantages over labelled data. On of which is that it is far cheaper to produce because no extra manual effort is needed to label each data input with a corresponding output. Thus, it is often easier to get access to large unlabelled dataset than labelled ones. For example, a camera on a vehicle can generate hours of video data without any labels, while labelling even a fraction of those frames would require significant manual effort.\\\\ 
+Representation learning can make use of unlabelled data in several ways. Two common examples are tasks where it has to cluster similar inputs together (4.6 Contrastive learning) or reconstruct the input with an auto encoder. \\ 
+With auto encoders the deep network needs to find a way to compress the data into a lower dimensional representation and then reconstruct it. This happens  because of a bottleneck that the developer create in advance, which could be in the form of one hidden layer with lesser nodes. This means the network has to find the most important aspects of the data.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Autoencoder with picture.png}
+    \caption{Auto encoder structure}
+    \label{fig:autoencode with picture (Buch chapter 19)}
+\end{figure}\\
+Representation learning is about letting the model find the best way to describe the data, instead of us manually deciding what features to use. This leads to networks that generalize better, require less manual tweaking, and work effectively even when labelled data is limited. (https://arxiv.org/abs/1206.5538)
+\subsection{Transfer learning}
+In many real world scenarios, collecting a large labelled dataset for a specific task is either expensive, time consuming, or nearly impossible. For example, while there are millions of images of everyday objects available online, acquiring images of a rare animal breed or medical disease may be far more challenging. If our task requires such hard to get data, this creates a problem because training a network successfully requires a large dataset.\\\\
+Transfer learning offers a solution to this problem by first training the neural network on a related task that has a lot of available data. This dataset is called the source domain, while the dataset of our actual target task is referred to as the target domain (https://arxiv.org/abs/1911.02685). \\
+Once trained, we use the deep network and adapt it to our specific task by fine-tuning only the last few layers using data from the target domain.\\
+The first part of transfer learning is called pre-training, and in it the network learns to recognize structures in the data as well as useful transformations through of the concept of representation learning.  These transformations are useful for processing our data from the target domain to use it as efficiently as possible. (Buch)
+\\\\
+A common real-world example would be training a network on a large dataset for general object recognition (source domain) and then fine-tuning it to recognize cats in images (target domain). The features learned during pre-training, such as edge detectors and shape recognizers, are reused, while the fine-tuning stage adapts the network to focus specifically on features relevant to cats (Figure X).
+\\\\
+Often, we only use labelled data from our target domain because the second training phase has a greater impact on the performance of our network, and as we know labelled data is more expensive most of the time. When this is the case, the scenario is called inductive transfer learning.
+The paper "A Comprehensive Survey on Transfer Learning" (https://arxiv.org/abs/1911.02685) takes a deeper look into both this topics of categorization of transfer learning and the transfer learning itself.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Transfer learning network (1).png}
+    \caption{Transfer learning visualized. (a) A network is first trained on unlabelled data of everyday objects. (b) The first layers of the network (red) are copied from the first task and the final few layers of the network (blue) are retrained on the task of detecting cats. (Buch)}
+    \label{fig:Transfer learning visualised  }
+\end{figure}
+
+\subsection{Contrastive learning}
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{Figure_contrastive_learning.png}
+    \caption{Contrasive learning visualized (https://ai.stanford.edu/blog/understanding-contrastive-learning/)}
+    \label{fig:Contrasive learning visualized  }
+\end{figure}
+Contrastive learning is a special machine learning technique where the model learns by comparing the input data with each other. To compare two samples from our dataset, we define positive pairs as similar inputs and negative pairs as dissimilar inputs. (https://arxiv.org/abs/2010.05113) When we think of the network mapping our data points into a representation space, it would try to map positive pairs close together and negative pairs far apart (see Fig 7). (Buch contrastive learning).\\
+In supervised learning, this means that we do not need an explicit input-output pair, but have to define a data distribution for similar data points and dissimilar ones (meaning positive and negative pairs). This means we don’t directly use the output label in the same way as in normal classification.
+This also means that the error function is defined with respect to other data points rather than being calculated independently for each input–output pair. It must also be designed in a way to encourage the proximity of positive pairs as well as spacing between negative pairs.(Buch). 
+\\\\
+Contrastive learning can also be applied to unlabelled data. In this case, because we do not know which other data points should be considered positive or negative pairs, an commonly used method is instance discrimination. This technique creates new data points from existing ones by adding some form of noise to the data.\\
+In the example of images this could be a rotation, a colour shift or a cutout. New data points that originate from the same input are then treated as positive pairs and all other inputs are considered negative pairs.\\ 
+One limitation of this approach is that very similar images that happen to come from different original inputs may still be considered negative pairs, potentially harming performance.\\
+\section{Error Functions}
+\section{Mixture density models}
+In this chapter, we look at a special kind of deep neural network. So far, we have mostly dealt with problems where many different inputs map to one correct output category, a so called many-to-one mapping. However, not every real-world problem fits this pattern.\\\\
+Let us imagine a problem where we want our network to determine the weight of a cat given a picture of it's face. In this example it is not easy to determine the right answer because there are many factors that play part in the solution. And many of which we can not observe just from a picture of the face, so there are many possible outputs. This is an example of a one-to-many mapping.\\\\
+One way to handle this is to have the network output the parameters of a probability distribution instead of a single prediction. For example, by dedicating one output to the mean and one to the variance, the network can produce a Gaussian distribution. This allows the model to return not just one predicted value but a full distribution of possible outcomes.\\
+If the true probability distribution is not Gaussian however this approach still produces inaccurate predictions. You can see how this is the case in our example in Figure 7.1 and how the Gaussian can not properly represent the true distribution.\
+Thus we need some method to represent a more complex type of probability distribution.
+\begin{figure}[h!]
+  \centering
+  \subfloat[Figure 7.1]{\includegraphics[width=0.5\textwidth]{Density distribution mixture density models 1 (1).png}\label{fig:f1}}
+  \hfill
+  \subfloat[Figure 7.2]{\includegraphics[width=0.5\textwidth]{Density distribution mixture density models 2 (1).png}\label{fig:f2}}
+  \caption{Density distributions}
+\end{figure}
+\\
+\subsection{Gaussian Mixture Models}
+This motivates the idea of replacing the single Gaussian distribution with a mixture of Gaussians, which have the flexibility to model complex distribution functions. (https://publications.aston.ac.uk/id/eprint/373/1/NCRG\_94\_004.pdf). A Gaussian Mixture Model can represent the probability density function as: $$p(x)=\sum^K_{k=1}\pi_k*N(\mu_k(x),\sigma^2_k(x))$$
+Where $\pi_k$ represents the factor or weight of the separate normal distributions which are each determined by the variables $\mu_k$ and $\sigma^2_k$ (https://publications.aston.ac.uk/id/eprint/373/1/NCRG\_94\_004.pdf).\\
+
+In order for $p(x)$ to be a probability distribution the area under the curve has to be equal to one, which can be accomplished by the constrain.$$\sum_{k=1}^K\pi_k=1,\ \ \ \ \ \ \ 0\le\pi_k\le 1$$
+\\\\
+In Figure 7.2 we can see how we can more accurately represent the real probability distribution of our example using a combination of Gaussian distributions. This shows how we can use mixture density networks to improve the quality of our outputs greatly.\\ 
+In order for our network to be able to represent the two functions (blue and green in Figure 7.2) we would need 6 outputs because each Gaussian distribution has 3 variables. An example of this mixture density network and the meaning of its outputs can be seen in Figure 8.\\\\
+In general in order for our network to be able to represent a distribution consisting of $K$ Gaussian distributions it has to have $K$ outputs representing $\pi_k \forall 1\le k\le K$ as well as $K$ outputs representing $\sigma_k \forall 1\le k\le K$. Additionally the network has to output $K$ output vectors $\mu_k$ which all have the dimension of L, determined by the task at hand. Meaning the number of output can be calculated using.$$Number\ of\ outputs= (L+2)*K$$ (Buch)\\ 
+This number of K has to be chosen with caution. A to small $K$ leads to a poor representation  of the data because the function is not flexible enough. While a too large value of $K$ creates the problem of over fitting, leading to a high test loss.\\
+\subsection{Beyond Gaussian Distributions}
+
+Now that we’ve seen how Gaussian distributions can help us improve the network's predictions, it's also important to mention that mixture density networks are not limited to Gaussian distributions. The same idea can be used with other types of probability distributions.\\\\
+For example, let’s say we want to predict how many taxi rides will happen in the next 15 minutes. Since we are dealing with a number of events, meaning a count, a Poisson distribution is better here than a Gaussian. But depending on the time of day, weather, or day of the week, the number of taxi rides can be very different. Thus, one single Poisson distribution is often not enough to describe all possibilities accurately. \\
+A solution to this problem is to use a mixture of Poisson distributions. That way, the network can learn different Poisson rates for different situations, like one for busy hours and one for quiet times. Like in the cat-weight example, there are several possible correct outputs.\\\\
+This shows that mixture density networks can be used with many different distributions, not just Gaussians. The only requirement is that the distribution has a formula that allows the network to calculate how likely a prediction is (https://publications.aston.ac.uk/id/eprint/373/1/NCRG\_94\_004.pdf).
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{Mixture model example (1).png}
+    \caption{Mixture density network example}
+    \label{fig:Mixture model example}
+\end{figure}
+
+
+\end{document}
+
